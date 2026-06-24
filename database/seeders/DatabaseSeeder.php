@@ -15,14 +15,28 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // Create superadmin
-        User::create([
-            'name' => 'Admin Kurniawan',
-            'email' => 'kurniawan.se@gmail.com',
-            'password' => bcrypt('admin123'),
-            'role' => 'superadmin',
-            'is_password_set' => true,
-            'email_verified_at' => now(),
-        ]);
+        // Create default superadmin
+        User::updateOrCreate(
+            ['email' => 'kurniawan.se@gmail.com'],
+            [
+                'name' => 'Admin Kurniawan',
+                'password' => bcrypt('admin123'),
+                'role' => 'superadmin',
+                'is_password_set' => true,
+                'email_verified_at' => now(),
+            ]
+        );
+
+        // Create wawancara superadmin
+        User::updateOrCreate(
+            ['email' => 'wawancara@gmail.com'],
+            [
+                'name' => 'Wawancara Admin',
+                'password' => bcrypt('123wawancara'),
+                'role' => 'superadmin',
+                'is_password_set' => true,
+                'email_verified_at' => now(),
+            ]
+        );
     }
 }
